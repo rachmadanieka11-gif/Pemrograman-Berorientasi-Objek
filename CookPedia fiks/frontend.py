@@ -153,6 +153,92 @@ section[data-testid="stSidebar"] .stButton button[kind="primary"] * { color:#FFF
 .pill { display:flex; align-items:center; justify-content:center; gap:8px; background:#FFF0E9;
         color:#C2481F; border-radius:999px; padding:9px 14px; font-weight:700; font-size:.85rem; }
 @media (max-width:640px) { .hero { padding:26px 22px; } .hero .big { font-size:1.8rem; } }
+
+/* ===== warna kotak input (kolom pencarian tidak diubah) ===== */
+.stMain [data-testid="stTextInput"]:not(.st-key-search *) > label + div,
+.stMain [data-testid="stTextArea"] > label + div,
+.stMain [data-testid="stNumberInputContainer"],
+.stMain [data-testid="stSelectbox"] div[data-baseweb="select"] > div,
+.stMain [data-testid="stSelectbox"] [role="group"],
+.stMain [data-testid="stMultiSelect"] div[data-baseweb="select"] > div,
+.stMain [data-testid="stMultiSelect"] [role="group"],
+.stMain [data-testid="stDateInput"] div[data-baseweb="input"],
+.stMain [data-testid="stDateInput"] [role="group"] {
+    background:#EDF4EE !important; border:1.5px solid #A8C3B0 !important;
+    border-radius:12px !important; transition:all .18s ease }
+
+/* lapisan dalam dibuat transparan supaya tidak ada bagian yang masih putih */
+.stMain [data-testid="stTextInput"]:not(.st-key-search *) > label + div div,
+.stMain [data-testid="stTextInput"]:not(.st-key-search *) > label + div input,
+.stMain [data-testid="stTextInput"]:not(.st-key-search *) > label + div textarea,
+.stMain [data-testid="stTextArea"] > label + div div,
+.stMain [data-testid="stTextArea"] > label + div input,
+.stMain [data-testid="stTextArea"] > label + div textarea,
+.stMain [data-testid="stNumberInputContainer"] div,
+.stMain [data-testid="stNumberInputContainer"] input,
+.stMain [data-testid="stNumberInputContainer"] textarea,
+.stMain [data-testid="stSelectbox"] div[data-baseweb="select"] > div div,
+.stMain [data-testid="stSelectbox"] div[data-baseweb="select"] > div input,
+.stMain [data-testid="stSelectbox"] div[data-baseweb="select"] > div textarea,
+.stMain [data-testid="stSelectbox"] [role="group"] div,
+.stMain [data-testid="stSelectbox"] [role="group"] input,
+.stMain [data-testid="stSelectbox"] [role="group"] textarea,
+.stMain [data-testid="stMultiSelect"] div[data-baseweb="select"] > div div,
+.stMain [data-testid="stMultiSelect"] div[data-baseweb="select"] > div input,
+.stMain [data-testid="stMultiSelect"] div[data-baseweb="select"] > div textarea,
+.stMain [data-testid="stMultiSelect"] [role="group"] div,
+.stMain [data-testid="stMultiSelect"] [role="group"] input,
+.stMain [data-testid="stMultiSelect"] [role="group"] textarea,
+.stMain [data-testid="stDateInput"] div[data-baseweb="input"] div,
+.stMain [data-testid="stDateInput"] div[data-baseweb="input"] input,
+.stMain [data-testid="stDateInput"] div[data-baseweb="input"] textarea,
+.stMain [data-testid="stDateInput"] [role="group"] div,
+.stMain [data-testid="stDateInput"] [role="group"] input,
+.stMain [data-testid="stDateInput"] [role="group"] textarea {
+    background-color:transparent !important; }
+
+/* saat mouse diarahkan */
+.stMain [data-testid="stTextInput"]:not(.st-key-search *) > label + div:hover,
+.stMain [data-testid="stTextArea"] > label + div:hover,
+.stMain [data-testid="stNumberInputContainer"]:hover,
+.stMain [data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover,
+.stMain [data-testid="stSelectbox"] [role="group"]:hover,
+.stMain [data-testid="stMultiSelect"] div[data-baseweb="select"] > div:hover,
+.stMain [data-testid="stMultiSelect"] [role="group"]:hover,
+.stMain [data-testid="stDateInput"] div[data-baseweb="input"]:hover,
+.stMain [data-testid="stDateInput"] [role="group"]:hover {
+    border-color:#5E8F6E !important }
+
+/* saat sedang diisi */
+.stMain [data-testid="stTextInput"]:not(.st-key-search *) > label + div:focus-within,
+.stMain [data-testid="stTextArea"] > label + div:focus-within,
+.stMain [data-testid="stNumberInputContainer"]:focus-within,
+.stMain [data-testid="stSelectbox"] div[data-baseweb="select"] > div:focus-within,
+.stMain [data-testid="stSelectbox"] [role="group"]:focus-within,
+.stMain [data-testid="stMultiSelect"] div[data-baseweb="select"] > div:focus-within,
+.stMain [data-testid="stMultiSelect"] [role="group"]:focus-within,
+.stMain [data-testid="stDateInput"] div[data-baseweb="input"]:focus-within,
+.stMain [data-testid="stDateInput"] [role="group"]:focus-within {
+    background:#FFFFFF !important; border-color:#14532D !important;
+    box-shadow:0 0 0 3px rgba(20,83,45,.15) }
+
+/* kotak angka */
+.stMain [data-testid="stNumberInputContainer"] { overflow:hidden; }
+.stMain [data-testid="stNumberInputContainer"] div[data-baseweb="input"] { border:0 !important; }
+.stMain [data-testid="stNumberInputContainer"] button {
+    background:#DCEADF !important; color:#14532D !important; }
+.stMain [data-testid="stNumberInputContainer"] button:hover {
+    background:#14532D !important; color:#FFFFFF !important; }
+
+/* teks contoh (placeholder), kecuali pencarian */
+.stMain [data-testid="stTextInput"]:not(.st-key-search *) input::placeholder,
+.stMain textarea::placeholder {
+    color:#66756B !important; -webkit-text-fill-color:#66756B !important; }
+
+/* area upload foto */
+.stMain [data-testid="stFileUploaderDropzone"] {
+    background:#EDF4EE !important; border:1.5px dashed #5E8F6E !important;
+    border-radius:12px !important; }
 </style>
 """
 
