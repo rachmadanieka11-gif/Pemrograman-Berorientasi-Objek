@@ -22,14 +22,31 @@ WARNA = {"Makanan Utama": ("#FFE8DC", "#C2481F"), "Sarapan": ("#FFF1CC", "#9A670
          "Makanan Sehat": ("#DDF3E4", "#1B7043"), "Dessert": ("#FBE2EC", "#A83262"),
          "Camilan": ("#EFE6FA", "#6B3FA0"), "Minuman": ("#DCEEFA", "#1D6391")}
 
+# daftar kotak input yang diwarnai (dipakai di CSS)
+KOTAK_INPUT = """
+[data-testid="stTextInput"]:not(.st-key-search *) > label + div,
+[data-testid="stTextArea"] > label + div,
+[data-testid="stNumberInputContainer"],
+[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
+[data-testid="stSelectbox"] [role="group"],
+[data-testid="stMultiSelect"] div[data-baseweb="select"] > div,
+[data-testid="stMultiSelect"] [role="group"],
+[data-testid="stDateInput"] div[data-baseweb="input"],
+[data-testid="stDateInput"] [role="group"]
+"""
+
 CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@600;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block');
 
 .stApp { background:#F6F7F4; color:#17211C; }
-.stApp, .stApp p, .stApp label, .stApp input, .stApp textarea, .stApp h1, .stApp h2,
-.stApp h3, .stApp button p { font-family:'Plus Jakarta Sans',sans-serif !important; }
+.stApp, .stApp p, .stApp label, .stApp input, .stApp textarea, .stApp button p,
+.stApp [data-testid="stMarkdownContainer"], .stApp [data-testid="stMarkdownContainer"] div
+    { font-family:'Inter',sans-serif !important; }
+/* judul pakai Lora */
+.stApp h1, .stApp h2, .stApp h3, .stApp div.page-title, .stApp .hero .big,
+.stApp .welcome .headline { font-family:'Lora',serif !important; }
 .ms { font-family:'Material Symbols Rounded' !important; font-weight:400; font-style:normal;
       font-size:1.25em; line-height:1; display:inline-block; vertical-align:middle;
       white-space:nowrap; -webkit-font-smoothing:antialiased; }
@@ -155,70 +172,13 @@ section[data-testid="stSidebar"] .stButton button[kind="primary"] * { color:#FFF
 @media (max-width:640px) { .hero { padding:26px 22px; } .hero .big { font-size:1.8rem; } }
 
 /* ===== warna kotak input (kolom pencarian tidak diubah) ===== */
-.stMain [data-testid="stTextInput"]:not(.st-key-search *) > label + div,
-.stMain [data-testid="stTextArea"] > label + div,
-.stMain [data-testid="stNumberInputContainer"],
-.stMain [data-testid="stSelectbox"] div[data-baseweb="select"] > div,
-.stMain [data-testid="stSelectbox"] [role="group"],
-.stMain [data-testid="stMultiSelect"] div[data-baseweb="select"] > div,
-.stMain [data-testid="stMultiSelect"] [role="group"],
-.stMain [data-testid="stDateInput"] div[data-baseweb="input"],
-.stMain [data-testid="stDateInput"] [role="group"] {
+.stMain :is(INPUTS) {
     background:#EDF4EE !important; border:1.5px solid #A8C3B0 !important;
     border-radius:12px !important; transition:all .18s ease }
-
 /* lapisan dalam dibuat transparan supaya tidak ada bagian yang masih putih */
-.stMain [data-testid="stTextInput"]:not(.st-key-search *) > label + div div,
-.stMain [data-testid="stTextInput"]:not(.st-key-search *) > label + div input,
-.stMain [data-testid="stTextInput"]:not(.st-key-search *) > label + div textarea,
-.stMain [data-testid="stTextArea"] > label + div div,
-.stMain [data-testid="stTextArea"] > label + div input,
-.stMain [data-testid="stTextArea"] > label + div textarea,
-.stMain [data-testid="stNumberInputContainer"] div,
-.stMain [data-testid="stNumberInputContainer"] input,
-.stMain [data-testid="stNumberInputContainer"] textarea,
-.stMain [data-testid="stSelectbox"] div[data-baseweb="select"] > div div,
-.stMain [data-testid="stSelectbox"] div[data-baseweb="select"] > div input,
-.stMain [data-testid="stSelectbox"] div[data-baseweb="select"] > div textarea,
-.stMain [data-testid="stSelectbox"] [role="group"] div,
-.stMain [data-testid="stSelectbox"] [role="group"] input,
-.stMain [data-testid="stSelectbox"] [role="group"] textarea,
-.stMain [data-testid="stMultiSelect"] div[data-baseweb="select"] > div div,
-.stMain [data-testid="stMultiSelect"] div[data-baseweb="select"] > div input,
-.stMain [data-testid="stMultiSelect"] div[data-baseweb="select"] > div textarea,
-.stMain [data-testid="stMultiSelect"] [role="group"] div,
-.stMain [data-testid="stMultiSelect"] [role="group"] input,
-.stMain [data-testid="stMultiSelect"] [role="group"] textarea,
-.stMain [data-testid="stDateInput"] div[data-baseweb="input"] div,
-.stMain [data-testid="stDateInput"] div[data-baseweb="input"] input,
-.stMain [data-testid="stDateInput"] div[data-baseweb="input"] textarea,
-.stMain [data-testid="stDateInput"] [role="group"] div,
-.stMain [data-testid="stDateInput"] [role="group"] input,
-.stMain [data-testid="stDateInput"] [role="group"] textarea {
-    background-color:transparent !important; }
-
-/* saat mouse diarahkan */
-.stMain [data-testid="stTextInput"]:not(.st-key-search *) > label + div:hover,
-.stMain [data-testid="stTextArea"] > label + div:hover,
-.stMain [data-testid="stNumberInputContainer"]:hover,
-.stMain [data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover,
-.stMain [data-testid="stSelectbox"] [role="group"]:hover,
-.stMain [data-testid="stMultiSelect"] div[data-baseweb="select"] > div:hover,
-.stMain [data-testid="stMultiSelect"] [role="group"]:hover,
-.stMain [data-testid="stDateInput"] div[data-baseweb="input"]:hover,
-.stMain [data-testid="stDateInput"] [role="group"]:hover {
-    border-color:#5E8F6E !important }
-
-/* saat sedang diisi */
-.stMain [data-testid="stTextInput"]:not(.st-key-search *) > label + div:focus-within,
-.stMain [data-testid="stTextArea"] > label + div:focus-within,
-.stMain [data-testid="stNumberInputContainer"]:focus-within,
-.stMain [data-testid="stSelectbox"] div[data-baseweb="select"] > div:focus-within,
-.stMain [data-testid="stSelectbox"] [role="group"]:focus-within,
-.stMain [data-testid="stMultiSelect"] div[data-baseweb="select"] > div:focus-within,
-.stMain [data-testid="stMultiSelect"] [role="group"]:focus-within,
-.stMain [data-testid="stDateInput"] div[data-baseweb="input"]:focus-within,
-.stMain [data-testid="stDateInput"] [role="group"]:focus-within {
+.stMain :is(INPUTS) :is(div, input, textarea) { background-color:transparent !important; }
+.stMain :is(INPUTS):hover { border-color:#5E8F6E !important }
+.stMain :is(INPUTS):focus-within {
     background:#FFFFFF !important; border-color:#14532D !important;
     box-shadow:0 0 0 3px rgba(20,83,45,.15) }
 
@@ -240,7 +200,7 @@ section[data-testid="stSidebar"] .stButton button[kind="primary"] * { color:#FFF
     background:#EDF4EE !important; border:1.5px dashed #5E8F6E !important;
     border-radius:12px !important; }
 </style>
-"""
+""".replace("INPUTS", KOTAK_INPUT)
 
 
 def ikon(nama):
@@ -255,7 +215,7 @@ AUTH_CSS = """
 <style>
 .block-container { max-width:1120px; padding-top:2.5rem; }
 .welcome { background:linear-gradient(155deg,#0F3D24,#1D6B41); border-radius:28px;
-           padding:42px 36px; min-height:640px; }
+           padding:42px 36px; min-height:600px; }
 .stMain .welcome div { color:#FFFFFF; }
 .welcome .brand { margin-bottom:3.5rem; }
 .welcome .headline { font-weight:800; font-size:2.3rem; line-height:1.18;
@@ -265,7 +225,7 @@ AUTH_CSS = """
            background:rgba(255,255,255,.09); border-radius:16px; }
 .feature .ms { background:rgba(255,255,255,.14); border-radius:11px; width:40px; height:40px;
                display:flex; align-items:center; justify-content:center; }
-.stTabs [data-baseweb="tab"] p, .stTabs button[role="tab"] p { font-size:1rem; font-weight:700; }
+.st-key-auth_switch, .st-key-auth_switch button { width:100% !important; }
 .stMain div[data-testid="stForm"] { box-shadow:0 20px 45px rgba(23,33,28,.07); }
 .section { display:flex; align-items:center; gap:9px; font-weight:700; font-size:1.08rem;
            color:#14532D; }
@@ -278,14 +238,9 @@ div[data-testid="stFormSubmitButton"], .stElementContainer:has(div[data-testid="
 
 BRAND = '<div class="brand"><span class="logo">' '<span class="ms">skillet</span></span>CookPedia</div>'
 
-WELCOME = (
-    '<div class="welcome">' + BRAND +
-    '<div class="headline">Masak lebih seru,<br>hidup lebih sehat.</div>'
-    '<div class="lead">Buat akun gratis dan mulai susun dapur digital Anda.</div>'
-    '<div class="feature"><span class="ms">menu_book</span>Simpan dan jelajahi resep favorit</div>'
-    '<div class="feature"><span class="ms">local_fire_department</span>Pantau kalori harian Anda</div>'
-    '<div class="feature"><span class="ms">description</span>Unduh laporan resep kapan saja</div></div>'
-)
+FITUR = (("menu_book", "Simpan dan jelajahi resep favorit"),
+         ("local_fire_department", "Pantau kalori harian Anda"),
+         ("description", "Unduh laporan resep kapan saja"))
 
 
 def force_light_theme():
@@ -310,9 +265,12 @@ def esc(text):
 
 
 def detect_mime(photo):
-    if photo.startswith(b"\x89PNG"):
-        return "image/png"
-    return "image/jpeg"
+    return "image/png" if photo.startswith(b"\x89PNG") else "image/jpeg"
+
+
+def baris_isi(text):
+    # pecah teks per baris, baris kosong dibuang
+    return [x for x in text.splitlines() if x.strip()]
 
 
 # ================= HALAMAN =================
@@ -343,23 +301,24 @@ class BasePage(ABC):
     def flash(message):
         st.session_state.flash = message
 
-    def header(self):
-        subtitle = ""
-        if self.subtitle:
-            subtitle = '<div class="sub">' + esc(self.subtitle) + '</div>'
+    def simpan(self, aksi, pesan):
+        # jalankan aksi: kalau gagal tampilkan error, kalau berhasil muat ulang
+        try:
+            aksi()
+        except ValueError as error:
+            st.error(str(error))
+            return
+        self.flash(pesan)
+        st.rerun()
 
+    def header(self):
+        sub = '<div class="sub">' + esc(self.subtitle) + '</div>' if self.subtitle else ""
+        judul = ('<div class="eyebrow">' + esc(self.eyebrow) + '</div>'
+                 '<div class="page-title">' + esc(self.title) + '</div>' + sub)
         if self.logo:
-            st.markdown(
-                '<div class="page-head"><div class="page-logo">' + ikon(self.logo) + '</div><div>'
-                '<div class="eyebrow">' + esc(self.eyebrow) + '</div>'
-                '<div class="page-title">' + esc(self.title) + '</div>' + subtitle
-                + '</div></div>',
-                unsafe_allow_html=True)
-        else:
-            st.markdown(
-                '<div class="eyebrow">' + esc(self.eyebrow) + '</div>'
-                '<div class="page-title">' + esc(self.title) + '</div>' + subtitle,
-                unsafe_allow_html=True)
+            judul = ('<div class="page-head"><div class="page-logo">' + ikon(self.logo)
+                     + '</div><div>' + judul + '</div></div>')
+        st.markdown(judul, unsafe_allow_html=True)
 
 
 class RecipePage(BasePage):
@@ -367,15 +326,9 @@ class RecipePage(BasePage):
 
     def recipe_grid(self, recipes, prefix, columns=2):
         for start in range(0, len(recipes), columns):
-            cols = st.columns(columns)
-            baris = recipes[start:start + columns]
-            for i in range(len(baris)):
-                with cols[i]:
-                    self.recipe_card(baris[i], prefix)
-
-    def recipe_card(self, r, prefix):
-        with st.container(key=f"card_{prefix}_{r.id}"):
-            self.card_content(r, prefix)
+            for col, r in zip(st.columns(columns), recipes[start:start + columns]):
+                with col, st.container(key=f"card_{prefix}_{r.id}"):
+                    self.card_content(r, prefix)
 
     def card_content(self, r, prefix):
         muda, tua = WARNA.get(r.category, ("#E6F0E8", "#14532D"))
@@ -390,9 +343,7 @@ class RecipePage(BasePage):
         info = (("local_fire_department", str(r.calories) + " kkal"),
                 ("schedule", str(r.minutes) + " menit"),
                 ("skillet", str(r.cooked) + "x dimasak"))
-        meta = ""
-        for nama, teks in info:
-            meta += '<span class="item">' + ikon(nama) + teks + '</span>'
+        meta = "".join('<span class="item">' + ikon(n) + t + '</span>' for n, t in info)
 
         st.markdown(
             '<div class="thumb" style="background:' + muda + ';color:' + tua + '">' + picture
@@ -409,20 +360,9 @@ class RecipePage(BasePage):
                 st.write(r.description)
 
             st.markdown("**Bahan**")
-            bahan = []
-            for x in r.ingredients.splitlines():
-                if x.strip():
-                    bahan.append("• " + x)
-            st.text("\n".join(bahan))
-
+            st.text("\n".join("• " + x for x in baris_isi(r.ingredients)))
             st.markdown("**Langkah**")
-            langkah = []
-            nomor = 1
-            for x in r.steps.splitlines():
-                if x.strip():
-                    langkah.append(str(nomor) + ". " + x)
-                    nomor += 1
-            st.text("\n".join(langkah))
+            st.text("\n".join(f"{i}. {x}" for i, x in enumerate(baris_isi(r.steps), 1)))
 
             if r.tools:
                 st.markdown("**Alat**")
@@ -432,15 +372,12 @@ class RecipePage(BasePage):
 
             meal = st.selectbox("Dimakan saat", MEAL_TIMES, key=f"{prefix}_meal_{r.id}")
             if st.button("Saya masak ini (catat kalori)", key=f"{prefix}_cook_{r.id}"):
-                self.app.cook(self.user.id, r, meal)
-                self.flash(r.name + " tercatat di kalori tracker.")
-                st.rerun()
+                self.simpan(lambda: self.app.cook(self.user.id, r, meal),
+                            r.name + " tercatat di kalori tracker.")
 
-        if r.favorite:
-            label, symbol = "Hapus favorit", ":material/heart_minus:"
-        else:
-            label, symbol = "Favoritkan", ":material/favorite:"
-        st.button(label, icon=symbol, key=f"{prefix}_fav_{r.id}",
+        label, symbol = (("Hapus favorit", "heart_minus") if r.favorite
+                         else ("Favoritkan", "favorite"))
+        st.button(label, icon=f":material/{symbol}:", key=f"{prefix}_fav_{r.id}",
                   on_click=self.app.recipes.toggle_favorite, args=(self.user.id, r.id))
 
 
@@ -501,10 +438,8 @@ class ExplorePage(RecipePage):
         category = st.radio("Kategori", ["Semua"] + CATEGORIES, horizontal=True)
         keyword = st.session_state.get("search", "")
 
-        if category == "Semua":
-            recipes = self.app.recipes.list(self.user.id, keyword, None)
-        else:
-            recipes = self.app.recipes.list(self.user.id, keyword, category)
+        recipes = self.app.recipes.list(self.user.id, keyword,
+                                        None if category == "Semua" else category)
 
         info = str(len(recipes)) + " resep ditemukan"
         if keyword:
@@ -535,9 +470,7 @@ class ManagePage(BasePage):
             return
 
         # mode ubah resep
-        recipes = {}
-        for r in self.app.recipes.list(self.user.id):
-            recipes[r.id] = r
+        recipes = {r.id: r for r in self.app.recipes.list(self.user.id)}
         if not recipes:
             st.info("Belum ada resep untuk diubah.")
             return
@@ -549,9 +482,8 @@ class ManagePage(BasePage):
         with st.expander("Hapus resep ini"):
             sure = st.checkbox("Saya yakin ingin menghapusnya", key=f"sure{recipe_id}")
             if st.button("Hapus permanen", disabled=not sure, key=f"del{recipe_id}"):
-                self.app.recipes.delete(self.user.id, recipe_id)
-                self.flash("Resep dihapus.")
-                st.rerun()
+                self.simpan(lambda: self.app.recipes.delete(self.user.id, recipe_id),
+                            "Resep dihapus.")
 
     def recipe_form(self, old, key):
         # old = resep yang mau diedit, None kalau lagi nambah resep baru
@@ -578,10 +510,7 @@ class ManagePage(BasePage):
             remove = False
             if old and old.photo:
                 remove = st.checkbox("Hapus foto yang tersimpan", key=f"{key}_rm")
-            if old:
-                tombol = "Simpan perubahan"
-            else:
-                tombol = "Tambah resep"
+            tombol = "Simpan perubahan" if old else "Tambah resep"
             submitted = st.form_submit_button(tombol, type="primary")
 
         if not submitted:
@@ -594,27 +523,22 @@ class ManagePage(BasePage):
         # tentukan foto yang disimpan
         if upload:
             photo = upload.getvalue()
-        elif remove or not old:
-            photo = None
         else:
-            photo = old.photo
+            photo = None if remove or not old else old.photo
 
-        recipe_id = old.id if old else None
-        recipe = Recipe(recipe_id, name.strip(), category, ingredients.strip(),
+        recipe = Recipe(old.id if old else None, name.strip(), category, ingredients.strip(),
                         steps.strip(), int(calories), int(minutes), int(servings),
                         url.strip(), photo)
-        try:
+
+        def kirim():
             if old:
                 self.app.recipes.update(self.user.id, recipe)
-                self.flash("Perubahan disimpan.")
             else:
                 self.app.recipes.add(self.user.id, recipe)
                 # key form diganti biar isinya kosong lagi
                 st.session_state.form_version = st.session_state.get("form_version", 0) + 1
-                self.flash("Resep baru ditambahkan.")
-            st.rerun()
-        except ValueError as error:
-            st.error(str(error))
+
+        self.simpan(kirim, "Perubahan disimpan." if old else "Resep baru ditambahkan.")
 
 
 class ReportPage(BasePage):
@@ -631,30 +555,18 @@ class ReportPage(BasePage):
             st.info("Belum ada resep untuk diekspor.")
             return
 
-        names = {}
-        for r in recipes:
-            names[r.id] = r.name
-        chosen = st.multiselect("Pilih resep (kosongkan untuk semua)",
-                                [r.id for r in recipes], format_func=names.get)
-
-        selected = []
-        for r in recipes:
-            if not chosen or r.id in chosen:
-                selected.append(r)
-
-        table = []
-        for r in selected:
-            table.append({"Nama": r.name, "Kategori": r.category, "Kalori": r.calories,
-                          "Menit": r.minutes, "Porsi": r.servings, "Dimasak": r.cooked,
-                          "Favorit": "Ya" if r.favorite else "Tidak"})
-        st.dataframe(table, hide_index=True)
+        names = {r.id: r.name for r in recipes}
+        chosen = st.multiselect("Pilih resep (kosongkan untuk semua)", list(names),
+                                format_func=names.get)
+        selected = [r for r in recipes if not chosen or r.id in chosen]
+        st.dataframe([{"Nama": r.name, "Kategori": r.category, "Kalori": r.calories,
+                       "Menit": r.minutes, "Porsi": r.servings, "Dimasak": r.cooked,
+                       "Favorit": "Ya" if r.favorite else "Tidak"} for r in selected],
+                     hide_index=True)
 
         # polymorphism: cara manggilnya sama, hasilnya beda tergantung class exporter-nya
-        cols = st.columns(len(self.app.exporters))
-        for i in range(len(self.app.exporters)):
-            exporter = self.app.exporters[i]
-            cols[i].download_button(exporter.label, exporter.export(selected),
-                                    exporter.filename(), exporter.mime)
+        for col, e in zip(st.columns(len(self.app.exporters)), self.app.exporters):
+            col.download_button(e.label, e.export(selected), e.filename(), e.mime)
 
 
 class FavoritePage(RecipePage):
@@ -688,16 +600,11 @@ class CaloriePage(BasePage):
         a, b, c = st.columns(3)
         a.metric("Dikonsumsi", f"{total} kkal")
         b.metric("Target", f"{target} kkal")
-        if total <= target:
-            c.metric("Sisa", f"{abs(target - total)} kkal")
-        else:
-            c.metric("Kelebihan", f"{abs(target - total)} kkal")
+        c.metric("Sisa" if total <= target else "Kelebihan", f"{abs(target - total)} kkal")
         st.progress(min(total / target, 1.0))
 
         st.subheader("Catat makanan")
-        recipes = {}
-        for r in self.app.recipes.list(self.user.id):
-            recipes[r.name] = r.calories
+        recipes = {r.name: r.calories for r in self.app.recipes.list(self.user.id)}
         source = st.selectbox("Sumber", ["Input manual"] + list(recipes))
         manual = source == "Input manual"
 
@@ -707,12 +614,9 @@ class CaloriePage(BasePage):
             calories = st.number_input("Kalori (kkal)", 0, 5000,
                                        0 if manual else recipes[source])
             if st.form_submit_button("Tambah catatan", type="primary"):
-                try:
-                    self.app.calories.add(self.user.id, day, meal, food, calories)
-                    self.flash("Catatan kalori ditambahkan.")
-                    st.rerun()
-                except ValueError as error:
-                    st.error(str(error))
+                self.simpan(lambda: self.app.calories.add(self.user.id, day, meal, food,
+                                                          calories),
+                            "Catatan kalori ditambahkan.")
 
         st.subheader("Catatan hari terpilih")
         entries = self.app.calories.entries(self.user.id, day)
@@ -728,12 +632,8 @@ class CaloriePage(BasePage):
 
         st.subheader("7 hari terakhir")
         history = self.app.calories.history(self.user.id, day)
-        tanggal = []
-        kalori = []
-        for d, v in history:
-            tanggal.append(d.isoformat())
-            kalori.append(v)
-        st.bar_chart({"Tanggal": tanggal, "Kalori": kalori},
+        st.bar_chart({"Tanggal": [d.isoformat() for d, _ in history],
+                      "Kalori": [v for _, v in history]},
                      x="Tanggal", y="Kalori", color="#D9502E")
 
 
@@ -762,19 +662,9 @@ class ProfilePage(BasePage):
             height = right.number_input("Tinggi (cm)", 100.0, 230.0, float(u.height), 0.5)
             target = st.number_input("Target kalori harian", 800, 5000, u.calorie_target, 50)
             if st.form_submit_button("Simpan profil", type="primary"):
-                u.name = name
-                u.email = email
-                u.gender = gender
-                u.age = age
-                u.weight = weight
-                u.height = height
-                u.calorie_target = target
-                try:
-                    self.app.auth.update_profile(u)
-                    self.flash("Profil diperbarui.")
-                    st.rerun()
-                except ValueError as error:
-                    st.error(str(error))
+                u.name, u.email, u.gender, u.age = name, email, gender, age
+                u.weight, u.height, u.calorie_target = weight, height, target
+                self.simpan(lambda: self.app.auth.update_profile(u), "Profil diperbarui.")
 
         with st.expander("Ganti password"):
             with st.form("password", clear_on_submit=True):
@@ -793,23 +683,50 @@ class ProfilePage(BasePage):
 
 
 class AuthPage(BasePage):
-    # halaman register & login
+    # yang muncul pertama login; register dibuka lewat tombol Sign up
 
     def render(self):
+        daftar = st.session_state.get("auth_mode") == "register"
         st.markdown(AUTH_CSS, unsafe_allow_html=True)
         left, right = st.columns([5, 7], gap="large")
-        left.markdown(WELCOME, unsafe_allow_html=True)
+        self.welcome(left, daftar)
         with right:
-            register_tab, login_tab = st.tabs(["Register", "Login"])
-            with register_tab:
+            if daftar:
                 self.register_form()
-            with login_tab:
+                self.switch("Sudah punya akun? Masuk", "login")
+            else:
                 self.login_form()
+                self.switch("Belum punya akun? Daftar", "register")
+
+    @staticmethod
+    def welcome(kolom, daftar):
+        lead = ("Buat akun gratis dan mulai susun dapur digital Anda." if daftar
+                else "Masuk untuk melanjutkan ke dapur digital Anda.")
+        fitur = "".join('<div class="feature">' + ikon(n) + t + '</div>' for n, t in FITUR)
+        kolom.markdown(
+            '<div class="welcome">' + BRAND
+            + '<div class="headline">Masak lebih seru,<br>hidup lebih sehat.</div>'
+            + '<div class="lead">' + lead + '</div>' + fitur + '</div>',
+            unsafe_allow_html=True)
+
+    @staticmethod
+    def switch(label, mode):
+        st.button(label, key="auth_switch", on_click=st.session_state.update,
+                  args=({"auth_mode": mode},))
 
     @staticmethod
     def section(title, nama):
         st.markdown('<div class="section">' + ikon(nama) + title + '</div>',
                     unsafe_allow_html=True)
+
+    def masuk(self, aksi):
+        # dipakai login dan register: kalau berhasil langsung masuk
+        try:
+            user = aksi()
+        except ValueError as error:
+            st.error(str(error))
+            return
+        self.start_session(user)
 
     def login_form(self):
         with st.form("login"):
@@ -818,12 +735,8 @@ class AuthPage(BasePage):
                                      placeholder="Username Anda")
             password = st.text_input("Password", type="password", key="login_pass",
                                      placeholder="Password Anda")
-            if st.form_submit_button("Masuk", type="primary"):
-                try:
-                    user = self.app.auth.login(username, password)
-                    self.start_session(user)
-                except ValueError as error:
-                    st.error(str(error))
+            if st.form_submit_button("Sign in", type="primary"):
+                self.masuk(lambda: self.app.auth.login(username, password))
 
     def register_form(self):
         with st.form("register"):
@@ -843,18 +756,14 @@ class AuthPage(BasePage):
             height = b.number_input("Tinggi (cm)", 100.0, 230.0, 160.0, 0.5)
             target = st.number_input("Target kalori harian (kkal)", 800, 5000, 2000, 50)
 
-            if st.form_submit_button("Daftar & Masuk", type="primary"):
+            if st.form_submit_button("Sign up", type="primary"):
                 if password != confirm:
                     st.error("Konfirmasi password tidak sama.")
                     return
-                try:
-                    user = self.app.register(
-                        username=username, name=name, email=email, password=password,
-                        gender=gender, age=age, weight=weight, height=height,
-                        calorie_target=target)
-                    self.start_session(user)
-                except ValueError as error:
-                    st.error(str(error))
+                self.masuk(lambda: self.app.register(
+                    username=username, name=name, email=email, password=password,
+                    gender=gender, age=age, weight=weight, height=height,
+                    calorie_target=target))
 
     def start_session(self, user):
         st.session_state.clear()
@@ -879,10 +788,7 @@ class CookPediaUI:
         st.markdown(CSS, unsafe_allow_html=True)
 
         user_id = st.session_state.get("user_id")
-        if user_id:
-            self.user = self.app.auth.get_user(user_id)
-        else:
-            self.user = None
+        self.user = self.app.auth.get_user(user_id) if user_id else None
 
         # belum login -> tampilkan halaman login/register
         if not self.user:
@@ -894,9 +800,7 @@ class CookPediaUI:
             st.toast(st.session_state.pop("flash"), icon=":material/check_circle:")
         self.sidebar()
 
-        pages = {}
-        for p in self.MENU_UTAMA + self.MENU_SAYA:
-            pages[p.title] = p
+        pages = {p.title: p for p in self.MENU_UTAMA + self.MENU_SAYA}
         page = pages[st.session_state.page]
 
         # bar pencarian cuma muncul di Dashboard dan Explore
@@ -915,10 +819,8 @@ class CookPediaUI:
                             unsafe_allow_html=True)
                 for item in menu:
                     page = item.title
-                    icon = item.icon
-                    active = st.session_state.page == page
-                    st.button(page, key=f"nav_{page}", icon=f":material/{icon}:",
-                              type="primary" if active else "secondary",
+                    st.button(page, key=f"nav_{page}", icon=f":material/{item.icon}:",
+                              type="primary" if st.session_state.page == page else "secondary",
                               on_click=BasePage.goto, args=(page,))
             st.markdown(
                 '<div class="account"><div class="avatar">' + esc(self.user.name[:1].upper())
