@@ -1,0 +1,7 @@
+{
+    "python.testing.pytestArgs": [
+        "CookPedia fiks"
+    ],
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestEnabled": true
+}

@@ -1,0 +1,1 @@
+INSERT INTO public.calorie_logs (id, user_id, day, meal, food, calories) VALUES (1, 1, '2026-12-05', 'Sarapan', 'Beef Bibimbap', 590);

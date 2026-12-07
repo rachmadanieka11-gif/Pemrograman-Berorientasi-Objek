@@ -1,0 +1,1 @@
+INSERT INTO public.users (id, username, name, email, password, gender, age, weight, height, calorie_target, joined) VALUES (1, 'rirach3', 'fitria', 'nayrez@gmail.com', 'babdbadfa9319d79ee1e8ebf6a8fdcdf:37e9d7f5279a241e14fff51c89cb7bf4dc8cca7a6f26fa5a43696678dd27466c', 'Perempuan', 19, 55, 160, 2000, '2026-12-05');
